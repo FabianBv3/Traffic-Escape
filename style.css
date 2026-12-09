@@ -1,0 +1,72 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+:root { color-scheme: dark; --fondo: #10141c; --panel: #202631; --borde: #394252; --amarillo: #ffcc00; --gris: #aab5c6; }
+body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at 50% 25%, #202a39, var(--fondo) 65%); color: #f5f7fa; font-family: Arial, sans-serif; }
+.app { min-height: 100vh; display: grid; place-items: center; padding: 20px; }
+.pantalla { width: 100%; }
+.menu { max-width: 460px; text-align: center; padding: 30px 36px; border: 1px solid var(--borde); border-radius: 16px; background: #151b25; box-shadow: 0 18px 60px #0007; }
+.marca { font-size: 11px; font-weight: bold; letter-spacing: 2px; color: var(--gris); }
+.bandera { color: var(--amarillo); }
+.logo-auto { margin: 12px auto 4px; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(32px, 6vw, 48px); line-height: 1.03; font-style: italic; font-weight: 900; letter-spacing: 1px; text-shadow: 2px 3px #000; }
+h1 span, .tituloJuego span { display: block; color: var(--amarillo); }
+h2 { font-size: 26px; color: var(--amarillo); margin: 14px 0 8px; }
+.subtitulo { color: var(--gris); font-size: 15px; line-height: 1.5; margin: 8px 0 18px; }
+.acciones { display: grid; gap: 10px; text-align: left; }
+label { font-size: 13px; color: var(--gris); font-weight: bold; }
+input, button { font: inherit; border: 1px solid #465368; border-radius: 8px; padding: 13px 15px; width: 100%; }
+input { background: #10141c; color: white; }
+input:focus, button:focus-visible { outline: 2px solid var(--amarillo); outline-offset: 2px; }
+button { background: var(--panel); color: white; cursor: pointer; font-size: 14px; font-weight: bold; transition: background .15s; }
+button:hover { background: #303b4d; }
+button.principal { background: var(--amarillo); border-color: var(--amarillo); color: #151515; }
+button.principal:hover { background: #ffe063; }
+button.salir { color: #ff7777; border-color: #804343; }
+.pie { border-top: 1px solid var(--borde); margin-top: 22px; padding-top: 16px; color: var(--gris); font-size: 10px; letter-spacing: 2px; }
+.ranking { display: grid; gap: 7px; padding: 0; list-style: none; margin: 18px 0; text-align: left; }
+.ranking li { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 11px; background: var(--panel); border: 1px solid var(--borde); border-radius: 6px; font-size: 14px; }
+.ranking li:first-child { background: #40371e; border-color: #9b7e32; }
+.ranking li span:nth-child(2) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ranking li span:last-child { color: var(--amarillo); font-weight: bold; }
+.guia { display: grid; gap: 15px; margin: 24px 0; text-align: left; }
+kbd { display: inline-block; background: #111822; border: 1px solid #526074; border-bottom-width: 3px; border-radius: 5px; color: white; font: bold 14px Arial, sans-serif; padding: 7px 10px; }
+.juego { display: grid; grid-template-columns: minmax(150px, 210px) minmax(0, auto) minmax(150px, 210px); gap: 18px; align-items: start; justify-content: center; }
+.lateral { display: grid; gap: 13px; min-width: 0; }
+.tituloJuego { color: white; font-style: italic; font-size: clamp(22px, 3vw, 36px); line-height: 1; margin: 0 0 7px; }
+.dato { padding: 17px 15px; background: var(--panel); border: 1px solid var(--borde); border-radius: 9px; overflow: hidden; }
+.dato > span { display: block; color: var(--gris); font-size: 11px; font-weight: bold; letter-spacing: 1px; margin-bottom: 9px; }
+.dato strong { display: block; color: var(--amarillo); font-size: 30px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.dato #conductor { color: white; font-size: 20px; }
+.dato small { font-size: 14px; color: var(--gris); }
+.dato p { color: var(--gris); font-size: 12px; margin-top: 10px; }
+.pista { position: relative; width: min(600px, 48vw, calc((100vh - 40px) * 6 / 7)); aspect-ratio: 6 / 7; border-radius: 10px; overflow: hidden; outline: 2px solid #465368; box-shadow: 0 8px 40px #0008; }
+canvas { display: block; width: 100%; height: 100%; background: #41444a; }
+.velocimetro { text-align: center; }
+.velocimetro svg { display: block; width: 100%; margin: 0 auto; }
+.velocimetro strong { font-size: 36px; }
+.teclas { white-space: nowrap; }
+#btnPausa small { display: block; color: var(--gris); font-size: 10px; margin-top: 4px; }
+.velo { position: absolute; inset: 0; display: grid; place-items: center; background: #080b12cc; padding: 14px; overflow: auto; }
+.dialogo { width: min(100%, 390px); text-align: center; background: #171c26; border: 1px solid #465368; border-radius: 12px; padding: 20px; box-shadow: 0 14px 35px #0008; display: grid; gap: 9px; }
+.dialogo h2 { margin: 0; }
+.dialogo .subtitulo { margin: 0 0 5px; }
+.dialogo p { font-size: 13px; }
+.dialogo button { padding: 10px; }
+.rojo { color: #ff5555; }
+.amarillo, .resultado { color: var(--amarillo); font-weight: bold; }
+.resultado { font-size: 38px; }
+.fin h3 { font-size: 13px; }
+.compacta { gap: 4px; margin: 0; }
+.compacta li { padding: 5px 8px; font-size: 12px; }
+.aviso { color: #ff8888; font-size: 12px; margin-top: 8px; }
+@media (max-width: 850px) { .app { padding: 12px; } .juego { gap: 10px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); max-width: 600px; } .izquierda { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; } .izquierda .marca, .tituloJuego { grid-column: 1 / -1; } .tituloJuego span { display: inline; } .pista { grid-column: 1 / -1; grid-row: 3; width: min(100%, 600px, calc((100vh - 130px) * 6 / 7)); min-width: min(100%, 270px); justify-self: center; } .derecha { grid-column: 1 / -1; grid-row: 2; grid-template-columns: 1fr 1fr; gap: 6px; } .derecha .dato:last-child, .velocimetro svg { display: none; } .velocimetro { padding: 8px; } .velocimetro > span, .velocimetro strong, .velocimetro small { display: inline; font-size: 14px; } .dato { padding: 9px; } .dato strong { font-size: 20px; } .dato #conductor { font-size: 15px; } .dato > span { font-size: 10px; } }
+@media (max-height: 700px) { .fin { gap: 5px; padding: 10px; } .fin .resultado { font-size: 28px; } .fin h2 { font-size: 22px; } .fin button { padding: 7px; } .compacta li { padding: 3px 6px; } }
+
+button:disabled { opacity: .5; cursor: default; }
+
+/* Ajuste de audio dentro de la pausa. */
+.ajusteVolumen { text-align: left; padding: 5px 3px; }
+.ajusteVolumen label { display: flex; justify-content: space-between; font-size: 11px; letter-spacing: .5px; }
+.ajusteVolumen output { color: var(--amarillo); }
+.ajusteVolumen input[type="range"] { display: block; width: 100%; padding: 0; border: 0; margin: 9px 0 2px; height: 22px; accent-color: var(--amarillo); cursor: pointer; }
