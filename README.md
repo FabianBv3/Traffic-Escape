@@ -1,6 +1,6 @@
 # Traffic Escape
 
-**Versión 7.3 · Videojuego arcade de conducción y supervivencia en 2D**
+**Versión 7.4 · Videojuego arcade de conducción y supervivencia en 2D**
 
 > ¿Hasta dónde puedes llegar sin chocar?
 
@@ -63,7 +63,7 @@ Al detectar una colisión, se detiene la conducción, se registra la distancia, 
 
 Los resultados se guardan mediante `localStorage`, bajo la clave `traffic_escape_records`. Se conserva la mejor distancia por nombre dentro de la clasificación de cinco conductores. Los récords se ordenan de mayor a menor.
 
-Los datos pertenecen al navegador, perfil y origen web utilizados. Por ello se recomienda mantener la misma dirección `http://localhost:8000`. No existe una clasificación global en línea: otros navegadores, equipos o una futura publicación en GitHub Pages tendrán su propia tabla. Borrar los datos del sitio puede eliminar los récords. El ZIP del código no contiene las puntuaciones guardadas.
+Los datos pertenecen al navegador, perfil y origen web utilizados. Por ello se recomienda mantener la misma dirección `http://localhost:8000`. No existe una clasificación global en línea: otros navegadores, equipos o la publicación en GitHub Pages tendrán su propia tabla. Borrar los datos del sitio puede eliminar los récords. El ZIP del código no contiene las puntuaciones guardadas.
 
 ## Tecnologías
 
@@ -84,7 +84,11 @@ Los datos pertenecen al navegador, perfil y origen web utilizados. Por ello se r
 Traffic-Escape/
 ├── index.html             # Menús, controles, HUD y canvas
 ├── style.css              # Estilos de la interfaz
-├── game.js                # Lógica, gráficos, estados y audio
+├── game.js                # Configuración, estados y lógica principal
+├── graphics.js            # Escenario, vehículos y cuenta de salida
+├── audio.js               # Motor y efectos sonoros
+├── effects.js             # Partículas de explosión
+├── interface.js           # Menús, HUD, ranking y eventos
 ├── records.js             # Clasificación y almacenamiento
 ├── libs/
 │   ├── kontra.min.js      # Librería local, versión 10.0.2
@@ -98,6 +102,12 @@ Traffic-Escape/
 ```
 
 Las carpetas `assets/images` y `assets/sounds` pueden estar vacías: los gráficos del juego y los sonidos se generan por código. Git no registra carpetas vacías; no son necesarias para ejecutar esta versión.
+
+## Organización de la versión 7.4
+
+Se separaron las responsabilidades de `game.js` en cuatro archivos auxiliares. Las constantes de configuración, la creación de vehículos, el movimiento, la dificultad, las colisiones, los estados y `GameLoop()` siguen en `game.js`. Los scripts clásicos se cargan en orden desde `index.html`, comparten las variables del juego y se inicializan desde `game.js` al final. No se requiere un empaquetador ni conexión a internet. La mecánica y los recursos de la versión 7.3 no se modificaron.
+
+[**Jugar en GitHub Pages**](https://fabianbv3.github.io/Traffic-Escape/)
 
 ## Documentación técnica
 

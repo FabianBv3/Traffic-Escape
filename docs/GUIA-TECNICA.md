@@ -1,10 +1,19 @@
-# Traffic Escape 7.3 — Guía técnica
+# Traffic Escape 7.4 — Guía técnica
 
 Documento de apoyo para el mantenimiento del proyecto y su defensa académica.
 
 ## 1. Organización y flujo de ejecución
 
-`index.html` carga, en orden, `libs/kontra.min.js`, `records.js` y `game.js`. La primera dependencia expone `kontra`; la segunda expone `Records`; la tercera inicializa el lienzo, el teclado, el escenario, los eventos de interfaz y el bucle.
+`index.html` carga, en orden, `libs/kontra.min.js`, `records.js`, `graphics.js`, `audio.js`, `effects.js`, `interface.js` y `game.js`. Se utilizan scripts clásicos que comparten el ámbito global; los auxiliares declaran sus funciones y `game.js` inicializa el lienzo, el teclado, el jugador, el escenario, los eventos de interfaz y el bucle. La versión 7.4 reorganiza el código sin cambiar las reglas de la versión 7.3.
+
+| Archivo | Responsabilidad |
+| --- | --- |
+| `game.js` | Constantes, jugador, tráfico, movimiento, distancia, dificultad, estados, colisiones y GameLoop. |
+| `graphics.js` | Escenario, vehículos y dibujo de cuenta regresiva. |
+| `audio.js` | Web Audio, motor, volumen y sonidos. |
+| `effects.js` | Creación, actualización y dibujo de partículas de explosión. |
+| `interface.js` | Menús, HUD, clasificación, resultado y eventos de botones/teclado. |
+| `records.js` | Almacenamiento local de récords. |
 
 El canvas tiene una resolución lógica de 600 × 700 píxeles. CSS controla su presentación en pantalla. Los menús y el HUD pertenecen al DOM; el escenario y los automóviles se dibujan en Canvas.
 
@@ -76,7 +85,7 @@ A partir de 1000 metros, ambas configuraciones de dificultad quedan en sus lími
 
 Cuando la condición es verdadera:
 
-1. `crearExplosion()` genera 45 partículas, cambia el estado a `EXPLOSION` y detiene el motor.
+1. `crearExplosion()` (en `effects.js`) genera 45 partículas, cambia el estado a `EXPLOSION` y detiene el motor.
 2. `Records.guardarRecord(nombreJugador, distancia)` registra la marca y devuelve si supera el récord anterior.
 3. `actualizarHUD()` refleja el nuevo récord.
 4. `actualizarExplosion()` mueve las partículas y llama a `mostrarFin()` después de 45 actualizaciones (aproximadamente 0.75 s).
@@ -91,7 +100,7 @@ El choque se procesa una vez porque las siguientes actualizaciones ejecutan la r
 
 ## 7. Récords y pausa
 
-`Records` encapsula la clasificación, ordenamiento y almacenamiento local. Las funciones utilizadas son `obtenerRecords()`, `obtenerMejorRecord()`, `guardarRecord()` y `almacenamientoDisponible()`. `dibujarRanking()` crea los elementos de lista de la interfaz; en el código actual muestra cinco posiciones.
+`Records` encapsula la clasificación, ordenamiento y almacenamiento local. Las funciones utilizadas son `obtenerRecords()`, `obtenerMejorRecord()`, `guardarRecord()` y `almacenamientoDisponible()`. `dibujarRanking()` (en `interface.js`) crea los elementos de lista de la interfaz; en el código actual muestra cinco posiciones.
 
 `pausarJuego()` guarda el estado anterior, pasa a `PAUSA` y detiene el audio. La rama de conducción del bucle no se ejecuta en pausa. `continuarJuego()` recupera el estado guardado. `reiniciarJuego()` limpia los obstáculos, partículas y contadores sin borrar los récords.
 
@@ -141,7 +150,7 @@ Hacer una copia del proyecto antes de experimentar y comprobar cada cambio con e
 | Aumentar tráfico | `INTERVALO_INICIAL`, `INTERVALO_MINIMO` | Mantener un intervalo positivo y suficiente separación. |
 | Aumentar distancia entre niveles | `DISTANCIA_INCREMENTO` | Cambiar también el texto fijo de controles en `index.html`. |
 | Cambiar tamaño de carros | `ANCHO_AUTO`, `ALTO_AUTO` | Colisiones, separación lateral y posición inicial. |
-| Cambiar cantidad de récords | `MAX_RECORDS` en `records.js` y límite del `for` en `dibujarRanking()` | Actualizar los textos de la interfaz y validar espacio. |
+| Cambiar cantidad de récords | `MAX_RECORDS` en `records.js` y límite del `for` en `dibujarRanking()` de `interface.js` | Actualizar los textos de la interfaz y validar espacio. |
 | Suavizar aún más el fondo | `SCROLL_VISUAL_INICIAL`, `SCROLL_VISUAL_MAXIMO` | No alterar `velocidadTrafico` si se desea conservar la dificultad. |
 | Cambiar líneas de carretera | `COLOR_LINEAS`, `LARGO_LINEAS`, `PERIODO_LINEAS` | El período debe dividir el ciclo de escenario para conservar continuidad. |
 
